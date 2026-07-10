@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Interview Kanban
 
-## Getting Started
+A DB-backed Kanban board for practicing an AI-assisted technical screen. The app is intentionally small enough to extend quickly while still covering product judgment, persistence, API routes, validation, and UI polish.
 
-First, run the development server:
+## Setup
 
 ```bash
+npm install
+cp .env.example .env
+docker compose up -d
+npm run db:migrate
+npm run db:seed
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The Docker Postgres connection string is:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```txt
+postgresql://interview:interview@127.0.0.1:55432/interview_kanban?schema=public
+```
 
-## Learn More
+## Useful Commands
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run lint
+npm run build
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+npm run db:studio
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Practice Prompts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Add overdue due-date highlighting and explain the edge cases.
+- Add optimistic UI when moving a task between columns.
+- Add a compact activity log to each task.
+- Add a filter for unassigned or overdue tasks.
+- Improve the empty state for a first-time user.
+- Add a confirmation step before deleting a task.
+- Explain the data model and what you would change for teams or auth.
+- Find and fix a deliberately introduced task update bug.
 
-## Deploy on Vercel
+## Interview Focus
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Use the project to practice guiding AI with clear constraints:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- define the user-facing behavior before asking for code
+- keep schema and API changes small
+- ask for acceptance checks
+- review generated code for validation, error states, and accessibility
+- run lint/build before calling the feature done
